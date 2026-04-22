@@ -5,7 +5,7 @@ popup_ref: the popup window (screen)
 Ref: is a box that holds a value.
 """
 function toggle_popup!(popup_ref, state, figpopup)
-    if state
+    return if state
         if popup_ref[] === nothing
             popup_ref[] = display(GLMakie.Screen(), figpopup)
         end

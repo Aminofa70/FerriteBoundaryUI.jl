@@ -25,11 +25,13 @@ function show_cylinder!(cyl_top, cyl_bot, cyl_side, ccx, ccy, ccz, cr, ch, axis)
     nan = Point3f(NaN, NaN, NaN)
     sides = Point3f[]
     for t in range(0, 2pi, length = 5)[1:4]
-        append!(sides, [
-            Point3f(c0 + cr * (cos(t) * u + sin(t) * v)),
-            Point3f(c1 + cr * (cos(t) * u + sin(t) * v)),
-            nan
-        ])
+        append!(
+            sides, [
+                Point3f(c0 + cr * (cos(t) * u + sin(t) * v)),
+                Point3f(c1 + cr * (cos(t) * u + sin(t) * v)),
+                nan,
+            ]
+        )
     end
-    cyl_side[] = sides
+    return cyl_side[] = sides
 end

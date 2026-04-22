@@ -1,7 +1,7 @@
 function show_plane!(plane_lines, normal_pts, px, py, pz, nvec, xmin, xmax, ymin, ymax, zmin, zmax)
     n = Vec3f(nvec)
     nn = norm(n)
-    if nn < 1e-10
+    if nn < 1.0e-10
         plane_lines[] = [Point3f(NaN, NaN, NaN)]
         normal_pts[] = Point3f[Point3f(NaN, NaN, NaN), Point3f(NaN, NaN, NaN)]
         return
@@ -19,10 +19,10 @@ function show_plane!(plane_lines, normal_pts, px, py, pz, nvec, xmin, xmax, ymin
     L = 0.7 * sqrt((xmax - xmin)^2 + (ymax - ymin)^2 + (zmax - zmin)^2)
 
     q1 = Point3f(p + L * (-u - v))
-    q2 = Point3f(p + L * ( u - v))
-    q3 = Point3f(p + L * ( u + v))
+    q2 = Point3f(p + L * (u - v))
+    q3 = Point3f(p + L * (u + v))
     q4 = Point3f(p + L * (-u + v))
 
     plane_lines[] = Point3f[q1, q2, q3, q4, q1]
-    normal_pts[] = Point3f[p, Point3f(p + 0.35L * n)]
+    return normal_pts[] = Point3f[p, Point3f(p + 0.35L * n)]
 end
