@@ -13,7 +13,7 @@ boxEl = ceil.(Int, boxDim ./ pointSpacing)
 
 E, V, F, Fb, CFb_type = hexbox(boxDim, boxEl)
 
-grid = ComodoToFerrite( E, V)
+grid = ComodoToFerrite(E, V)
 
 interactive_boundary_selector!(grid, Fb, V)
 #@info "keys" keys(grid.facetsets)
